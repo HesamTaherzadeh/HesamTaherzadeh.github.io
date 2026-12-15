@@ -2674,6 +2674,15 @@ table {
         flex-basis: auto;
     }
 
+    #hello-friend {
+        height: auto;
+    }
+
+    .contact-btn-div {
+        height: auto;
+        gap: 1.2rem;
+    }
+
     .hero-illustration {
         width: min(58vw, 32rem, 21.33vh);
         max-width: 32rem;
@@ -2689,6 +2698,10 @@ table {
 @media screen and (max-width: 500px) {
     #name {
         font-size: clamp(2.8rem, 8.5vw, 4.5rem);
+    }
+
+    .hero-illustration {
+        width: min(52vw, 18.5vh, 24rem);
     }
 }
   
