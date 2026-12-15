@@ -582,16 +582,28 @@ noscript {
     display: flex;
     flex-direction: row;
     align-items: center;
-    justify-content: center
+    justify-content: space-evenly;
+    gap: clamp(1.5rem, 3vw, 4rem)
 }
 
 .text-content {
     display: flex;
     flex-direction: column;
-    width: 60%;
+    width: 58%;
+    flex: 0 1 58%;
     height: 100%;
     align-items: flex-start;
     justify-content: center
+}
+
+.hero-illustration {
+    display: block;
+    width: min(34%, 42rem, calc(66.67vh - 106.67px));
+    max-width: 42rem;
+    height: auto;
+    flex: 0 1 auto;
+    object-fit: contain;
+    filter: drop-shadow(0 1rem 2rem rgba(0, 0, 0, 0.24));
 }
 
 #hello-friend {
@@ -1128,12 +1140,6 @@ noscript {
     width: 80%
 }
 
-.tech-stack-box img.ros-illustration-logo {
-    width: 68%;
-    height: 68%;
-    object-fit: contain;
-}
-
 .tech-stack-box:hover .tooltip {
     opacity: 1;
     transition-duration: .3s
@@ -1213,13 +1219,6 @@ footer {
 .faviconforProject {
     width: 30px;
     border-radius: 50%
-}
-
-.project-illustration-icon {
-    width: 7.2rem;
-    height: 7.2rem;
-    object-fit: contain;
-    border-radius: 0;
 }
 
 .faviconforProjectAquaregia {
@@ -1415,6 +1414,14 @@ footer {
 
 .two-words article {
     font-size: 3rem
+}
+
+.footer-illustration {
+    display: block;
+    width: min(clamp(12rem, 23vw, 23rem), 21.33vh);
+    height: auto;
+    object-fit: contain;
+    margin: 0 auto 1.5rem;
 }
 
 .social-media-container {
@@ -2635,6 +2642,53 @@ table {
     .registration-button,
     .registration-reset {
         transition: none;
+    }
+}
+
+@media screen and (min-width: 999px) and (max-width: 1200px) {
+    .landing-page-container .text-content {
+        width: 64%;
+        flex-basis: 64%;
+    }
+
+    .hero-illustration {
+        width: min(30%, 36rem, calc(66.67vh - 106.67px));
+        max-width: 36rem;
+        flex-basis: auto;
+    }
+}
+
+@media screen and (max-width: 998px) {
+    .landing-page-container {
+        height: auto;
+        min-height: calc(100vh - 115px);
+        flex-direction: column;
+        justify-content: center;
+        gap: 0;
+        padding: 3rem 2rem 4rem;
+    }
+
+    .landing-page-container .text-content {
+        width: 100%;
+        height: auto;
+        flex-basis: auto;
+    }
+
+    .hero-illustration {
+        width: min(58vw, 32rem, 21.33vh);
+        max-width: 32rem;
+        flex: 0 0 auto;
+        margin: 1.6rem auto 0;
+    }
+
+    .footer-illustration {
+        width: min(clamp(11rem, 28vw, 18rem), 16.67vh);
+    }
+}
+
+@media screen and (max-width: 500px) {
+    #name {
+        font-size: clamp(2.8rem, 8.5vw, 4.5rem);
     }
 }
   
