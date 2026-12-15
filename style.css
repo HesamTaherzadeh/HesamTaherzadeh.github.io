@@ -2665,7 +2665,7 @@ table {
         flex-direction: column;
         justify-content: center;
         gap: 0;
-        padding: 3rem 2rem 4rem;
+        padding: 3rem 2rem 1rem;
     }
 
     .landing-page-container .text-content {
@@ -2701,7 +2701,7 @@ table {
     }
 
     .hero-illustration {
-        width: min(52vw, 18.5vh, 24rem);
+        width: min(52vw, 16.5vh, 24rem);
     }
 }
   
