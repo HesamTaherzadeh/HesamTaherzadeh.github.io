@@ -13,17 +13,18 @@ async function initializeViewer() {
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(42, 1, 0.01, 100);
   camera.position.set(0, 0, 3.8);
+  const isCoarsePointer = window.matchMedia?.("(pointer: coarse)").matches ?? false;
 
   let renderer;
   try {
-    renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+    renderer = new THREE.WebGLRenderer({ alpha: true, antialias: !isCoarsePointer });
   } catch (error) {
     console.error("WebGL is unavailable for the point-cloud viewer.", error);
     showLoadError("WebGL is unavailable in this browser.");
     return;
   }
 
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+  renderer.setPixelRatio(isCoarsePointer ? 1 : Math.min(window.devicePixelRatio || 1, 1.5));
   renderer.setClearColor(0x000000, 0);
   renderer.domElement.setAttribute("aria-label", "Drag the orange rabbit away, then release it.");
   renderer.domElement.style.cursor = "grab";
@@ -270,7 +271,7 @@ async function initializeViewer() {
         }, 3000);
         return;
       }
-      window.setTimeout(() => runNextIcpStep(process), 100);
+      window.setTimeout(() => runNextIcpStep(process), 180);
     });
   }
 
@@ -282,7 +283,7 @@ async function initializeViewer() {
 
     function frame(time) {
       if (startTime === undefined) startTime = time;
-      const progress = Math.min((time - startTime) / 760, 1);
+      const progress = Math.min((time - startTime) / 1200, 1);
       const eased = progress * progress * (3 - 2 * progress);
       for (let i = 0; i < positions.array.length; i += 1) {
         positions.array[i] = startPoints[i] + (targetPoints[i] - startPoints[i]) * eased;
