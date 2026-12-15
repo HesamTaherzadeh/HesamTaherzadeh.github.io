@@ -34,6 +34,14 @@
   <!-- google fonts-->
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Passions+Conflict&family=Orbitron&family=Fira+Code&family=Six+Caps" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+      }
+    }
+  </script>
 
 
 <body class="body">
@@ -47,13 +55,7 @@
     <div class="cursor-inner" id="cursor-inner"></div>
     <div class="cursor-outer" id="cursor-outer"></div>
 
-    <div class="navbar" id="navbar">
-      <div class="hey">Hey!</div>
-      <div class="logo" tabindex="0" aria-label="vinod jangid logo">
-        <div class="logo-top">
-          <img src="src/png/nav-avatar.png" alt="animation-head" id="nav-avatar"/>
-        </div>
-      </div>
+    <div class="navbar navbar-no-avatar" id="navbar">
       <div class="navbar-tabs" id="navbar-tabs">
         <ul class="navbar-tabs-ul">
           <li class="home activeThistab" class="navbar-tabs-li" data-aos="fade-down" data-aos-delay="100">
@@ -65,6 +67,12 @@
           <li class="about" class="navbar-tabs-li" data-aos="fade-down" data-aos-delay="300">
             <a href="#about" aria-label="about menu button">
               Personal::AboutMe()
+            </a>
+          </li>
+
+          <li class="research" class="navbar-tabs-li" data-aos="fade-down" data-aos-delay="400">
+            <a href="#research" aria-label="research menu button">
+              Personal::Research()
             </a>
           </li>
 
@@ -116,6 +124,11 @@
         <li id="aboutme-mobile-tab" class="mobile-navbar-tabs-li about" onclick="hidemenubyli()">
           <a href="#about" tabindex="0" aria-label="about menu button">
             Personal::AboutMe()
+          </a>
+        </li>
+        <li id="research-mobile-tab" class="mobile-navbar-tabs-li research" onclick="hidemenubyli()">
+          <a href="#research" tabindex="0" aria-label="research menu button">
+            Personal::Research()
           </a>
         </li>
         <li id="skills-mobile-tab" class="mobile-navbar-tabs-li skills" onclick="hidemenubyli()">
@@ -274,6 +287,35 @@
     <!-- about section ends  -->
     </li>
 
+    <section class="research-section-container" id="research" aria-labelledby="research-heading">
+      <div class="research-section">
+        <div class="section-heading" data-aos="fade-up">
+          <h2 class="section-heading-article" id="research-heading">Pull the rabbit away.</h2>
+        </div>
+        <p class="research-intro">
+          Drag the orange rabbit away, then let go and watch it settle into place.
+        </p>
+        <div class="registration-card">
+          <div class="registration-stage" id="registration-stage" aria-label="Rabbit scene">
+            <div class="registration-loading" id="registration-loading" role="status">Loading…</div>
+            <div class="registration-legend" aria-label="Point cloud legend">
+              <span><i class="legend-dot reference-dot"></i>Reference</span>
+              <span><i class="legend-dot source-dot"></i>Rabbit</span>
+              <span><i class="legend-dot correspondence-dot"></i>Inliers</span>
+              <span><i class="legend-dot outlier-dot"></i>Outliers</span>
+            </div>
+            <div class="registration-readout" aria-label="RMSE and iterations">
+              <span><span>RMSE</span><output id="registration-rmse-value" aria-live="off">—</output></span>
+              <span><span>Iterations</span><output id="registration-iterations-value" aria-live="off">—</output></span>
+            </div>
+          </div>
+          <p class="registration-credit">
+            Bunny point cloud: <a href="https://github.com/PointCloudLibrary/pcl/blob/24cd10c256f381353e0aa9cd4a7732f3379348ad/test/bunny.pcd" target="_blank" rel="noopener noreferrer">PCL</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
            <!-- Add this to your index.html file in the appropriate section -->
 <!-- FIXED HTML for index.html -->
 <section id="experience" class="experience-section">
@@ -286,7 +328,7 @@
     <!-- Current role -->
     <div class="carousel-slide active">
       <div class="job-card">
-        <img src="src/png/roslogo.png" alt="Robotics" class="job-img">
+        <img src="src/svg/uq-shield.svg" alt="The University of Queensland shield" class="job-img uq-shield">
         <h3 class="job-title">PhD Student, Robotics<br><span>School of EECS, UQ | Jul 2026 – Present</span></h3>
         <ul class="job-desc">
           <li>Researching uncertainty estimation and SLAM under the supervision of Dr Kasra Khosoussi.</li>
@@ -599,28 +641,36 @@
               </svg></a>
           </div>
         </div>
-        <div class="footer-avatar-container">
-          <img src="src/png/footer-avatar-vinod.png" alt="animation-head" class="footer-avatar-img" id="footer-wala-avatar"/>
-          <div class="footer-avatar-face">
-            <div class="footer-avatar-eye footer-left-eye">
-              <div class="footer-pupil"></div>
-            </div>
-            <div class="footer-avatar-eye footer-right-eye">
-              <div class="footer-pupil"></div>
-            </div>
-          </div>
-        </div>
-        <div class="footer-bottom">
-          <article>
-            Thanks to Vinod Jangid for opensourcing this template
-          </article>
-        </div>
       </div>
     </div>
   </footer>
   <!-- footer ends here -->
 
   <script src="main.js"></script>
+  <script type="module">
+    const stage = document.querySelector("#registration-stage");
+    const loading = document.querySelector("#registration-loading");
+
+    async function loadRegistrationDemo() {
+      try {
+        await import("./src/js/point-cloud-registration.js");
+      } catch (error) {
+        console.error("Could not initialize the point-cloud viewer.", error);
+        loading.textContent = "The 3D scene could not load.";
+      }
+    }
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        loadRegistrationDemo();
+      }, { rootMargin: "180px" });
+      observer.observe(stage);
+    } else {
+      loadRegistrationDemo();
+    }
+  </script>
 
   <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
   <script>
