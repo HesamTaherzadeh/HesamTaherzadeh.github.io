@@ -602,6 +602,7 @@ noscript {
     max-width: 42rem;
     height: auto;
     flex: 0 1 auto;
+    align-self: flex-end;
     object-fit: contain;
     filter: drop-shadow(0 1rem 2rem rgba(0, 0, 0, 0.24));
 }
@@ -2687,6 +2688,7 @@ table {
         width: min(58vw, 32rem, 21.33vh);
         max-width: 32rem;
         flex: 0 0 auto;
+        align-self: center;
         margin: 1.6rem auto 0;
     }
 
