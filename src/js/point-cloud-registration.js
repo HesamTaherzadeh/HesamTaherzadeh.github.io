@@ -261,7 +261,7 @@ async function initializeViewer() {
 
     activeIteration = result.iterations;
     updateIterations(result.iterations);
-    animateStep(result.points, result.rmse, () => {
+    animateStep(result.points, result.rmse, result.iterations, () => {
       if (result.done) {
         settling = false;
         correspondenceTimer = window.setTimeout(() => {
@@ -275,16 +275,17 @@ async function initializeViewer() {
     });
   }
 
-  function animateStep(targetPoints, finalRmse, onComplete) {
+  function animateStep(targetPoints, finalRmse, iteration, onComplete) {
     const positions = sourceGeometry.attributes.position;
     const startPoints = new Float32Array(positions.array);
+    const duration = Math.max(1800, 3600 - (iteration - 1) * 500);
     let startTime;
     let lastMetricTime = -Infinity;
 
     function frame(time) {
       if (startTime === undefined) startTime = time;
-      const progress = Math.min((time - startTime) / 1200, 1);
-      const eased = progress * progress * (3 - 2 * progress);
+      const progress = Math.min((time - startTime) / duration, 1);
+      const eased = progress * progress * progress * (progress * (progress * 6 - 15) + 10);
       for (let i = 0; i < positions.array.length; i += 1) {
         positions.array[i] = startPoints[i] + (targetPoints[i] - startPoints[i]) * eased;
       }
