@@ -1128,6 +1128,12 @@ noscript {
     width: 80%
 }
 
+.tech-stack-box img.ros-illustration-logo {
+    width: 68%;
+    height: 68%;
+    object-fit: contain;
+}
+
 .tech-stack-box:hover .tooltip {
     opacity: 1;
     transition-duration: .3s
@@ -1207,6 +1213,13 @@ footer {
 .faviconforProject {
     width: 30px;
     border-radius: 50%
+}
+
+.project-illustration-icon {
+    width: 7.2rem;
+    height: 7.2rem;
+    object-fit: contain;
+    border-radius: 0;
 }
 
 .faviconforProjectAquaregia {
