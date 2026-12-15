@@ -1360,13 +1360,15 @@ footer {
 }
 
 .footer-background {
+    position: absolute;
+    inset: 0;
     width: 100%;
-    height: 100vh;
+    height: auto;
     background-color: #0b0b0b;
     display: flex;
     align-items: flex-end;
     justify-content: center;
-    z-index: 1
+    z-index: 0
 }
 
 .footer-blob {
@@ -1379,14 +1381,14 @@ footer {
 }
 
 .footer-foreground {
-    position: absolute;
-    top: 0;
+    position: relative;
     width: 100%;
-    height: 100vh;
+    height: auto;
     display: flex;
-    align-items: flex-end;
+    align-items: center;
     justify-content: center;
-    backdrop-filter: blur(10px)
+    backdrop-filter: blur(10px);
+    z-index: 1
 }
 
 .footercontainer {
@@ -1394,7 +1396,8 @@ footer {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: flex-end
+    justify-content: center;
+    padding: clamp(2rem, 4vh, 4rem) 0;
 }
 
 .two-words {
